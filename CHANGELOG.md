@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); versions
 follow semantic versioning.
 
+## Unreleased
+- Uplift relevance triples (`uplift_triples.py`): ground-truth pairwise ranking, gap-weighted accuracy, segment slices, oracle sanity checks.
+
 ## [1.0.0] — 2026-12-22
 
 ### Added

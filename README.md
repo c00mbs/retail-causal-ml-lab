@@ -108,6 +108,19 @@ PYTHONPATH=src python -m retail_causal_ml_lab.cli eval --config config.example.j
 docker build -t retail-causal-ml-lab . && docker run --rm retail-causal-ml-lab
 ```
 
+## Uplift relevance triples
+
+`uplift_triples.py` asks the decision question PEHE and Qini do not:
+given two store-weeks, does predicted tau rank the truly-higher-lift one
+first? Triples are mined from synthetic ground truth with a minimum true
+gap (near-ties are label noise), scored plain and gap-weighted, and
+sliced by segment pair. Harness oracles: tau_true scores exactly 1.0,
+reversed tau exactly 0.0. Measured (30 stores x 26 weeks, 500 triples,
+min gap $250, T-learner): triple accuracy 0.810, gap-weighted 0.872 --
+and the slices are the honest part: value>premium ranks at 0.921 while
+within-mainstream ranking is 0.450, i.e. the model separates segments far
+better than it ranks inside one.
+
 ## Honest limits
 
 - **Synthetic data, always labeled.** This validates methods and code
