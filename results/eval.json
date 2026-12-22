@@ -1,0 +1,400 @@
+{
+  "lab": "retail-causal-ml-lab",
+  "version": "1.0.0",
+  "data_label": "SYNTHETIC panel with known ground truth \u2014 not real store data",
+  "config": {
+    "n_stores": 60,
+    "n_weeks": 52,
+    "seed": 20261222,
+    "noise_sd": 420.0,
+    "n_estimators": 180,
+    "learning_rate": 0.06,
+    "max_depth": 3,
+    "min_samples_leaf": 20,
+    "conformal_alpha": 0.1,
+    "gross_margin": 0.32,
+    "promo_cost": 380.0
+  },
+  "data_summary": {
+    "n_rows": 3120,
+    "n_stores": 60,
+    "n_weeks": 52,
+    "treated_share": 0.3865,
+    "mean_sales": 17337.46,
+    "mean_sales_treated": 20080.21,
+    "mean_sales_control": 15609.26,
+    "naive_diff_in_means": 4470.95,
+    "true_ate": 1776.37,
+    "true_att": 2345.08
+  },
+  "split_sizes": {
+    "train": 1872,
+    "calibration": 624,
+    "test": 624
+  },
+  "feature_summary": [
+    {
+      "feature": "foot_traffic_k",
+      "mean": 8.6484,
+      "sd": 2.6388,
+      "min": 1.5,
+      "max": 16.8048
+    },
+    {
+      "feature": "avg_price",
+      "mean": 19.4308,
+      "sd": 6.9836,
+      "min": 8.5723,
+      "max": 32.2634
+    },
+    {
+      "feature": "assortment_100s",
+      "mean": 32.2581,
+      "sd": 7.7431,
+      "min": 18.1751,
+      "max": 44.3079
+    },
+    {
+      "feature": "local_income_k",
+      "mean": 71.2358,
+      "sd": 25.2927,
+      "min": 35.3037,
+      "max": 117.8084
+    },
+    {
+      "feature": "competitor_promo",
+      "mean": 0.2372,
+      "sd": 0.4254,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "weekend_heavy",
+      "mean": 0.1538,
+      "sd": 0.3608,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "prior_sales_k",
+      "mean": 17.2849,
+      "sd": 4.2599,
+      "min": 5.8958,
+      "max": 32.0649
+    },
+    {
+      "feature": "season_sin",
+      "mean": 0.0,
+      "sd": 0.7071,
+      "min": -1.0,
+      "max": 1.0
+    },
+    {
+      "feature": "season_cos",
+      "mean": -0.0,
+      "sd": 0.7071,
+      "min": -1.0,
+      "max": 1.0
+    },
+    {
+      "feature": "seg_value",
+      "mean": 0.35,
+      "sd": 0.477,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "seg_mainstream",
+      "mean": 0.35,
+      "sd": 0.477,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "seg_premium",
+      "mean": 0.3,
+      "sd": 0.4583,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "traffic_x_price",
+      "mean": 1.5394,
+      "sd": 0.4004,
+      "min": 0.4053,
+      "max": 2.9618
+    },
+    {
+      "feature": "traffic_x_weekend",
+      "mean": 1.3253,
+      "sd": 3.2717,
+      "min": 0.0,
+      "max": 16.2637
+    },
+    {
+      "feature": "competitor_x_value",
+      "mean": 0.0875,
+      "sd": 0.2826,
+      "min": 0.0,
+      "max": 1.0
+    },
+    {
+      "feature": "price_sq",
+      "mean": 4.2633,
+      "sd": 2.9231,
+      "min": 0.7348,
+      "max": 10.4093
+    }
+  ],
+  "prediction": {
+    "baseline_mean_rmse": 4300.29,
+    "gradient_boosting": {
+      "rmse": 1610.47,
+      "mae": 1289.97,
+      "r2": 0.8597,
+      "train_rmse_first_tree": 4079.27,
+      "train_rmse_final": 1336.36
+    },
+    "random_forest": {
+      "rmse": 1689.45,
+      "mae": 1336.18,
+      "r2": 0.8457
+    },
+    "feature_importances": [
+      {
+        "feature": "prior_sales_k",
+        "importance": 0.2375
+      },
+      {
+        "feature": "foot_traffic_k",
+        "importance": 0.1636
+      },
+      {
+        "feature": "avg_price",
+        "importance": 0.1263
+      },
+      {
+        "feature": "assortment_100s",
+        "importance": 0.0926
+      },
+      {
+        "feature": "local_income_k",
+        "importance": 0.0769
+      },
+      {
+        "feature": "season_cos",
+        "importance": 0.072
+      },
+      {
+        "feature": "traffic_x_price",
+        "importance": 0.0659
+      },
+      {
+        "feature": "season_sin",
+        "importance": 0.0574
+      },
+      {
+        "feature": "traffic_x_weekend",
+        "importance": 0.0507
+      },
+      {
+        "feature": "competitor_promo",
+        "importance": 0.0335
+      },
+      {
+        "feature": "competitor_x_value",
+        "importance": 0.0216
+      },
+      {
+        "feature": "seg_mainstream",
+        "importance": 0.0013
+      },
+      {
+        "feature": "weekend_heavy",
+        "importance": 0.0007
+      },
+      {
+        "feature": "seg_value",
+        "importance": 0.0
+      },
+      {
+        "feature": "seg_premium",
+        "importance": 0.0
+      },
+      {
+        "feature": "price_sq",
+        "importance": 0.0
+      }
+    ]
+  },
+  "causal_uplift": {
+    "tau_rmse_pehe": 698.43,
+    "tau_correlation": 0.863,
+    "estimated_ate": 1823.22,
+    "true_ate": 1790.66,
+    "ate_bias": 32.57,
+    "auuc_vs_random": 14.05,
+    "qini_total_gain_per_row": 4328.78,
+    "naive_diff_in_means_all_data": 4470.95,
+    "by_segment": [
+      {
+        "segment": "mainstream",
+        "n": 236,
+        "true_tau_mean": 1754.41,
+        "estimated_tau_mean": 1819.8
+      },
+      {
+        "segment": "premium",
+        "n": 174,
+        "true_tau_mean": 140.19,
+        "estimated_tau_mean": 237.92
+      },
+      {
+        "segment": "value",
+        "n": 214,
+        "true_tau_mean": 3172.59,
+        "estimated_tau_mean": 3115.97
+      }
+    ]
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "nominal_coverage": 0.9,
+    "empirical_coverage": 0.8926,
+    "mean_interval_width": 3347.13,
+    "calibration_quantile_q": 1673.56,
+    "n_test": 624
+  },
+  "drift_same_regime_top5": [
+    {
+      "feature": "prior_sales_k",
+      "psi": 0.0255,
+      "ks_d": 0.0369,
+      "level": "stable"
+    },
+    {
+      "feature": "traffic_x_price",
+      "psi": 0.0239,
+      "ks_d": 0.0369,
+      "level": "stable"
+    },
+    {
+      "feature": "season_sin",
+      "psi": 0.0231,
+      "ks_d": 0.0326,
+      "level": "stable"
+    },
+    {
+      "feature": "season_cos",
+      "psi": 0.0209,
+      "ks_d": 0.0465,
+      "level": "stable"
+    },
+    {
+      "feature": "competitor_x_value",
+      "psi": 0.0178,
+      "ks_d": 0.039,
+      "level": "stable"
+    }
+  ],
+  "drift_shifted_regime_top5": [
+    {
+      "feature": "traffic_x_price",
+      "psi": 1.9717,
+      "ks_d": 0.5652,
+      "level": "alarm"
+    },
+    {
+      "feature": "foot_traffic_k",
+      "psi": 1.0904,
+      "ks_d": 0.4428,
+      "level": "alarm"
+    },
+    {
+      "feature": "avg_price",
+      "psi": 0.8963,
+      "ks_d": 0.1741,
+      "level": "alarm"
+    },
+    {
+      "feature": "price_sq",
+      "psi": 0.8963,
+      "ks_d": 0.1741,
+      "level": "alarm"
+    },
+    {
+      "feature": "prior_sales_k",
+      "psi": 0.0255,
+      "ks_d": 0.0369,
+      "level": "stable"
+    }
+  ],
+  "decision": {
+    "gross_margin": 0.32,
+    "promo_cost": 380.0,
+    "breakeven_tau": 1187.5,
+    "best_policy_true_value": {
+      "threshold": 1128.9,
+      "n_promoted": 432,
+      "share_promoted": 0.6923,
+      "net_value_total": 170167.01,
+      "net_value_per_row": 272.7
+    },
+    "best_policy_estimated_value": {
+      "threshold": 1128.9,
+      "n_promoted": 432,
+      "share_promoted": 0.6923,
+      "net_value_total": 186559.71,
+      "net_value_per_row": 298.97
+    },
+    "optimism_gap": 16392.7,
+    "promote_all_true_value": {
+      "threshold": null,
+      "n_promoted": 624,
+      "share_promoted": 1.0,
+      "net_value_total": 120438.24,
+      "net_value_per_row": 193.01
+    },
+    "promote_none_true_value": 0.0,
+    "uplift_vs_promote_all": 49728.77,
+    "sweep_top5": [
+      {
+        "threshold": 1128.9,
+        "n_promoted": 432,
+        "share_promoted": 0.6923,
+        "net_value_total": 170167.01,
+        "net_value_per_row": 272.7
+      },
+      {
+        "threshold": 1256.09,
+        "n_promoted": 414,
+        "share_promoted": 0.6635,
+        "net_value_total": 170098.21,
+        "net_value_per_row": 272.59
+      },
+      {
+        "threshold": 1284.24,
+        "n_promoted": 410,
+        "share_promoted": 0.6571,
+        "net_value_total": 170040.44,
+        "net_value_per_row": 272.5
+      },
+      {
+        "threshold": 1144.06,
+        "n_promoted": 431,
+        "share_promoted": 0.6907,
+        "net_value_total": 169993.11,
+        "net_value_per_row": 272.42
+      },
+      {
+        "threshold": 1201.69,
+        "n_promoted": 422,
+        "share_promoted": 0.6763,
+        "net_value_total": 169881.05,
+        "net_value_per_row": 272.25
+      }
+    ]
+  },
+  "runtime_seconds": 46.745,
+  "report_sha256": "33e3b56424d47f2e69e9c878304bc2aea14880b387bce43922b984d4abdc0c6e"
+}

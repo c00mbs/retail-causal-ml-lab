@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retail-causal-ml-lab"
+version = "1.0.0"
+description = "Stdlib-only Data Science + ML + MLOps lab: from-scratch gradient boosting, causal uplift (T-learner), conformal intervals, drift monitoring, and decision-cost optimization on a synthetic-but-labeled retail panel with known ground truth."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Stephanie Coombs" }]
+keywords = ["data-science", "machine-learning", "causal-inference", "uplift", "conformal-prediction", "mlops", "retail-analytics"]
+dependencies = []
+
+[project.scripts]
+retail-causal-ml-lab = "retail_causal_ml_lab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

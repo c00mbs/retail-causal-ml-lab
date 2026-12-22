@@ -1,0 +1,4 @@
+# Lockfile: intentionally empty of packages. Runtime = CPython stdlib only.
+# Verified interpreter for the committed results: Python 3.12.
+# If a dependency is ever added, pin it here with an exact version and hash.
+python>=3.10
