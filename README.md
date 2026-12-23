@@ -139,5 +139,5 @@ adapter with provenance docs behind the same interfaces.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md)
+Proprietary — versions released on or before December 23, 2026 were MIT-licensed (copies lawfully obtained remain under MIT); all later versions, builds, and add-ons are proprietary. See [LICENSE](LICENSE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md)
 · Security: [SECURITY.md](SECURITY.md) · Changes: [CHANGELOG.md](CHANGELOG.md)
